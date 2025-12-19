@@ -1,0 +1,38 @@
+@use "mixin" as m;
+
+body {
+    background-color: #f5f7f8;
+    overflow-y: auto;
+
+    a {
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    img {
+        width: 100%;
+        vertical-align: bottom;
+    }
+}
+
+ul {
+    list-style: none;
+}
+
+.wrapper {
+    padding-inline: 120px;
+}
+
+@keyframes slideInRight {
+    0% {
+        opacity: 0;
+        transform: translateX(80px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+

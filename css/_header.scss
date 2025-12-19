@@ -1,0 +1,158 @@
+@use "mixin" as m;
+
+#header {
+    width: 100%;
+    height: 100vh;
+    background-image: url("/img/mainvisual.png");
+    background-size: cover;
+    position: relative;
+    background-position-y: -40px;
+
+    .top-content {
+        top: 30px;
+        position: relative;
+
+        // ▼ スマホ用
+        @include m.tab {
+            height: 100vh;
+            top: 0;
+            left: 0;
+            padding: 24px 16px;
+        }
+    }
+
+    .logo img {
+        width: 200px;
+        height: auto;
+        display: block;
+        margin-left: 20px;
+        filter: drop-shadow(0 0 20px #f0f8ff);
+
+        // ▼ スマホ用
+        @include m.tab {
+            width: 140px;
+            filter: drop-shadow(0 0 14px #f0f8ff);
+        }
+    }
+
+    .top-text {
+        width: 580px;
+        color: #fff;
+        position: absolute;
+        right: 40px;
+        top: 100px;
+
+        // ▼ スマホ用：1カラムにして中央寄りに
+        @include m.tab {
+            width: 90%;
+            right: 0;
+            left: 0;
+            top: 60%;
+            margin-inline: auto;
+            text-align: left;
+        }
+
+        h2 {
+            font-size: 96px;
+            font-weight: 800;
+            line-height: 1.2;
+            opacity: 0;
+            animation: slideInRight 0.7s ease-out forwards;
+            animation-delay: 0.1s;
+
+            // ▼ スマホ用
+            @include m.tab {
+                color: #e6ebef;
+                font-size: 40px;
+                line-height: 1.2;
+            }
+        }
+
+        p {
+            width: 470px;
+            font-size: 28px;
+            font-weight: 600;
+            padding-top: 10px;
+            opacity: 0;
+            animation: slideInRight 0.7s ease-out forwards;
+            animation-delay: 0.3s;
+
+            // ▼ スマホ用
+            @include m.tab {
+                width: 100%;
+                font-size: 16px;
+                padding-top: 8px;
+            }
+        }
+
+        .top-btn {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            gap: 20px;
+            padding-top: 20px;
+
+            // ▼ スマホ用：ボタンを縦並び＆幅広く
+            @include m.tab {
+                font-size: 18px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+
+            a {
+                position: relative;
+                padding: 10px 45px 10px 25px;
+                border-radius: 10px;
+                display: inline-flex;
+                align-items: center;
+                color: inherit;
+                opacity: 0;
+                animation: slideInRight 0.7s ease-out forwards;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    top: 50%;
+                    right: 20px;
+                    width: 14px;
+                    height: 14px;
+                    border-top: 3px solid currentColor;
+                    border-right: 3px solid currentColor;
+                    transform: translateY(-50%) rotate(45deg);
+                }
+
+                transition: transform 0.4s ease,
+                opacity 0.4s ease;
+
+                &:hover {
+                    transform: scale(1.12);
+                    opacity: 0.9;
+                }
+
+                // ▼ スマホ用：ボタンを横いっぱいに
+                @include m.tab {
+                    width: 100%;
+                    justify-content: center;
+                    padding: 10px 20px;
+
+                    &::before {
+                        right: 24px;
+                    }
+                }
+            }
+
+            .btn-map {
+                color: #fff;
+                background-color: #024f8a;
+                animation-delay: 0.5s;
+            }
+
+            .btn-spots {
+                color: #024f8a;
+                background-color: #fff;
+                animation-delay: 0.7s;
+            }
+        }
+    }
+}
